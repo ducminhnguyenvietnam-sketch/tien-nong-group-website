@@ -164,7 +164,7 @@ const schema = Astro.site ? [{ '@context': 'https://schema.org', '@type': 'NewsA
   .article-body :global(.can-giua), .article-body :global(.can-giua *) { text-align: center !important; text-align-last: center !important; }
   .article-body :global(.can-phai), .article-body :global(.can-phai *) { text-align: right !important; text-align-last: right !important; }
   .article-body :global(aside.luu-y) { display: flex; flex-direction: column; gap: 8px; padding: 16px 20px; border-radius: 12px; background: #fff8e1; border-left: 4px solid var(--brand-highlight, #f5c44e); font-size: 16px; }
-  .article-body :global(aside.luu-y p) { margin: 0; }
+  .article-body :global(aside.luu-y p) { margin: 0; text-align: left !important; text-align-last: auto !important; }
   .article-body :global(details) { border: 1px solid var(--border-default); border-radius: 12px; background: var(--surface-card); padding: 0 18px; }
   .article-body :global(details + details) { margin-top: -8px; }
   .article-body :global(summary) { cursor: pointer; padding: 14px 0; font: 600 17px/1.45 var(--font-display); color: var(--green-800); list-style: none; text-align: left !important; text-align-last: auto !important; }
