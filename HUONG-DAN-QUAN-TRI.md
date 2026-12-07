@@ -18,17 +18,19 @@ Người được mời đăng nhập bằng email, không cần tài khoản Gi
 
 | Mục | Dùng để |
 | --- | --- |
-| **Tin tức – bài viết** | Thêm, sửa, xoá bài viết. Bài mới nhất tự hiện ở trang chủ và trang Tin tức. |
-| **Các trang** | Mỗi trang (Trang chủ, Về Tiến Nông, Sản phẩm…) chia theo từng mục trên trang, theo đúng thứ tự từ trên xuống. |
+| **Tin tức – bài viết (đăng bài hằng ngày)** | Thêm, sửa, xoá bài viết — **việc dùng nhiều nhất**, xem mục 5. Bài mới nhất tự hiện ở trang chủ và trang Tin tức. |
+| **Sản phẩm** | Thêm, sửa sản phẩm; *Sản phẩm – sắp xếp thứ tự* để kéo thả thứ tự hiển thị. |
+| **Các trang (nội dung cố định, ít sửa)** | Mỗi trang (Trang chủ, Về Tiến Nông, Sản phẩm…) chia theo từng mục trên trang, theo đúng thứ tự từ trên xuống. |
 | **Thông tin chung** | Tên công ty, địa chỉ, điện thoại, mã số DN, mạng xã hội, tên các mục menu, chân trang. |
-| **Media** | Toàn bộ ảnh và tệp PDF đã tải lên. |
+| **Bản tiếng Anh & tiếng Trung (ít sửa)** | Bản dịch từng câu, xem mục 7. |
+| **Media** | Toàn bộ ảnh và tệp PDF đã tải lên. Ảnh chèn trong bài viết nằm trong thư mục **tin-tuc**. |
 
 ## 3. Thay ảnh — sửa ngay trên website
 
 Ảnh được thay và căn chỉnh **ngay trên trang web thật**, thấy kết quả tức thì:
 
 1. Mở website kèm chữ `?sua-anh` ở cuối địa chỉ:
-   **https://tiennong.com/?sua-anh** (trước khi chuyển tên miền: https://ducminhnguyenvietnam-sketch.github.io/tien-nong-group-website/?sua-anh)
+   **https://tiennong.vn/?sua-anh** (trước khi chuyển tên miền chính sang tiennong.vn: https://tiennong.com/?sua-anh)
    Góc dưới màn hình hiện thanh **Chế độ sửa ảnh**; mọi ảnh có viền đứt và nút **✎ Thay / căn ảnh**
    (ô chưa có ảnh: **＋ Thêm ảnh**). Chế độ này vẫn bật khi chuyển sang trang khác.
 2. Bấm vào ảnh cần sửa:
@@ -104,24 +106,66 @@ Mỗi dòng chữ trên trang là một ô riêng, tên ô ghi loại chữ và 
 
 ## 5. Đăng bài tin tức
 
-1. **Tin tức – bài viết → Add an entry**.
-2. Điền **Tiêu đề**, chọn **Chuyên mục**, **Ngày đăng**, viết **Tóm tắt** (1–2 câu).
-3. Tải **Ảnh đại diện** (xem kích thước ở mục *Ảnh cho bài viết* bên dưới).
-4. Viết **Nội dung bài viết**. Chèn ảnh: đặt con trỏ ở chỗ cần chèn, gõ **/** rồi chọn **Image** (Ảnh) → **Upload**
-   ảnh từ máy. Không dán ảnh trực tiếp từ Word: ảnh dán từ Word chỉ là đường dẫn trong máy người viết
-   (`file:/C:/…`), lên web sẽ không hiện.
-5. Bật **Ghim làm tin nổi bật** nếu muốn bài hiện ô lớn đầu trang Tin tức (chỉ nên ghim 1 bài).
-6. Bấm **Save**.
+### Các bước
 
-Địa chỉ bài viết được tạo từ tiêu đề lúc lưu lần đầu. Bài còn để nguyên dòng mẫu **[Nội dung bài viết]**
-được coi là bản nháp: chưa hiện trên web cho tới khi viết nội dung thật.
+1. **Tin tức – bài viết → Viết bài mới** (nút *Add an entry* ở bản tiếng Anh của Pages CMS).
+2. Điền lần lượt từ trên xuống — thứ tự ô đúng bằng thứ tự viết bài:
+
+| Ô | Cách điền |
+| --- | --- |
+| **Tiêu đề** (bắt buộc) | 50–70 ký tự, có cụm từ bà con hay tìm (*"Bón phân cho lúa giai đoạn đẻ nhánh"*, không chỉ *"Chăm sóc lúa"*). Địa chỉ bài được tạo từ tiêu đề lúc lưu lần đầu. |
+| **Chuyên mục** (bắt buộc) | Chọn 1 trong 6 chuyên mục. |
+| **Ngày đăng** (bắt buộc) | Tự điền ngày hôm nay. |
+| **Ảnh đại diện** | Ảnh ngang (~16:9), tệp dưới 3 MB. Điền thêm ô **Mô tả ảnh** (ảnh có gì, ở đâu). |
+| **Tóm tắt (sapo)** | 1–2 câu (~150 ký tự) nêu ý chính, có cụm từ chính. Google, Zalo, Facebook hiện đoạn này dưới tiêu đề. |
+| **Nội dung bài viết** | Xem *Soạn nội dung* bên dưới. |
+| **Chủ đề (thẻ)** – tuỳ chọn | Cây trồng/chủ đề chính: *lúa*, *cà phê*, *hội thảo*… |
+| **Kỹ sư kiểm duyệt nội dung** – tuỳ chọn | Bài kiến thức, kỹ thuật: *KS. Nguyễn Văn A – Trung tâm R&D Tiến Nông*. Hiện dưới tiêu đề; Google và trợ lý AI tin bài hơn. |
+| Chú thích ảnh đại diện, Album ảnh cuối bài, Ghim làm tin nổi bật, Tác giả | Tuỳ chọn. Chỉ ghim **1** bài nổi bật. |
+| Các ô **Báo chí: …** | Chỉ dùng khi chuyên mục là *Báo chí nói về Tiến Nông*. |
+
+3. Bấm **Save**. Web cập nhật sau khoảng 2–3 phút.
+
+Bài có nội dung chỉ là dòng mẫu **[Nội dung bài viết]** được coi là bản nháp: chưa hiện trên web cho tới khi viết nội dung thật.
+
+### Soạn nội dung — gõ **/** để mở menu
+
+**Phông chữ, cỡ chữ, màu và căn lề do website tự áp theo mẫu chung** — người đăng bài không cần (và không thể)
+chỉnh, nên bài nào cũng đồng bộ. Đoạn văn tự căn đều hai bên. Chỉ cần dùng các khối sau:
+
+| Gõ / rồi chọn | Dùng khi |
+| --- | --- |
+| **Heading 2** / **Heading 3** | Tiêu đề mục trong bài (*1. Bón lót*, *2. Bón thúc*…). Bài dài nên có 3–6 tiêu đề mục. Không dùng Heading 1. |
+| **Image** → **Upload** | Chèn một ảnh, rộng hết khung bài. |
+| **Chú thích ảnh** | Ngay dưới ảnh: dòng in nghiêng, website tự đặt thành chú thích căn giữa dưới ảnh. |
+| **Hai ảnh cạnh nhau** | 2–4 ảnh xếp lưới (trên điện thoại tự xếp gọn). Đặt con trỏ vào dòng [hướng dẫn] trong khối rồi chèn từng ảnh. |
+| **Ảnh nhỏ căn giữa** | Ảnh dọc, giấy chứng nhận, ảnh chụp màn hình — không bị phóng to hết khung. |
+| **Đoạn căn giữa** / **Đoạn căn phải** | Câu trích, khẩu hiệu (giữa); tên tác giả, nguồn tin cuối bài (phải). |
+| **Khung lưu ý kỹ thuật** | Lời khuyên quan trọng: liều lượng, thời điểm bón, điều cần tránh (nền vàng nhạt). |
+| **Hỏi – đáp** | Mỗi khối một câu hỏi bà con hay hỏi + câu trả lời ngắn. Trên web là ô bấm mở; Google và ChatGPT, Gemini… đọc được thành "câu hỏi thường gặp". Bài kiến thức nên có 2–4 khối ở cuối. |
+| **Video YouTube** | Dán đường dẫn video vào khối. |
+
+- Chữ trong **[ngoặc vuông]** của các khối là hướng dẫn: gõ đè lên. Lỡ quên xoá thì website tự ẩn khối chưa điền,
+  và mục *Actions* trên GitHub báo "còn nội dung mẫu".
+- **Dán từ Word**: chữ, đậm/nghiêng, danh sách giữ nguyên; phông, cỡ chữ, màu lạ tự bỏ. **Ảnh trong Word không theo sang** —
+  chèn lại bằng / → Image.
+- Ảnh không điền mô tả thì website tự lấy tiêu đề bài làm mô tả; điền mô tả riêng vẫn tốt hơn cho Google Hình ảnh.
+
+### Khung liên hệ cuối bài (tự động)
+
+Cuối **mọi** bài viết có khung *"Cần kỹ sư tư vấn cho vườn, ruộng của bạn?"* với hai nút:
+**Chat Zalo với kỹ sư** và **Tìm đại lý theo tỉnh** (mở trang Trở thành đối tác, mục chọn tỉnh để gặp Giám đốc kinh doanh).
+
+- Nút Zalo cần đường dẫn **Zalo OA** ở *Thông tin chung → Mạng xã hội → Zalo OA*. Khi chưa có, nút này thành **Gọi kỹ sư tư vấn**
+  (số *Hotline kỹ sư*, hoặc số tổng đài).
+- Sửa chữ trong khung: *Các trang → Tin tức → Chữ cố định trên trang bài viết → Khung liên hệ cuối bài*.
+- Mỗi lượt bấm được đếm trong Google Analytics (sự kiện `click_zalo`, `click_call`, `click_find_dealer`) khi đã gắn Google Tag Manager.
 
 ### Ảnh cho bài viết — kích thước và dung lượng
 
-Pages CMS **chỉ nhận tệp tối đa khoảng 3 MB** (lớn hơn sẽ báo lỗi *Failed to upload file: 413*) — giới hạn
-này nằm ở máy chủ của Pages CMS, website không nâng được. Dưới mức đó cứ tải ảnh gốc lên: **website tự nén
-và thu nhỏ** cả ảnh đại diện lẫn ảnh trong bài (bản rộng tối đa 1600–2000 px, khoảng 200–400 KB), nên trang
-vẫn tải nhanh.
+Pages CMS **chỉ nhận tệp tối đa khoảng 3 MB** (lớn hơn sẽ báo lỗi) — giới hạn này nằm ở máy chủ của Pages CMS,
+website không nâng được. Dưới mức đó cứ tải ảnh gốc lên: **website tự nén và thu nhỏ** cả ảnh đại diện lẫn ảnh
+trong bài (bản rộng tối đa 1600–2000 px, khoảng 200–400 KB), nên trang vẫn tải nhanh.
 
 | Ảnh | Nên dùng | Tối đa |
 | --- | --- | --- |
@@ -134,7 +178,7 @@ không khác ảnh gốc). Hoặc trên Windows: chuột phải ảnh → **Mở
 
 **Cách không cần thu nhỏ (ảnh đại diện và album):** sau khi lưu bài lần đầu và web đã cập nhật (~2 phút),
 mở bài trên web kèm `?sua-anh` ở cuối địa chỉ, bấm vào ảnh đại diện để tải ảnh lên — website tự thu nhỏ và
-nén ảnh, không giới hạn dung lượng (xem mục 3).
+nén ảnh, không giới hạn dung lượng, và kéo chọn được phần ảnh hiển thị (xem mục 3).
 
 ## 6. Sau khi bấm Save
 
@@ -169,24 +213,65 @@ Website có ba thứ tiếng: tiếng Việt (địa chỉ gốc, ví dụ `/ve-
 - **Kiểm tra nội dung còn thiếu:** mỗi lần đăng, mục *Actions* của GitHub liệt kê các ô còn nội dung mẫu,
   ảnh còn trống và bài viết chưa có ngày (bước "check:content").
 
-## Đăng web lên tiennong.com (hosting Mắt Bão)
+## 8. Để bài viết lên Google và được trợ lý AI trích dẫn
+
+Phần kỹ thuật (dữ liệu cấu trúc cho bài viết, hỏi – đáp, đường dẫn breadcrumb, sitemap có ngày đăng, RSS
+`/tin-tuc/rss.xml`, `/llms.txt` cho trợ lý AI, báo Bing/ChatGPT search ngay khi đăng qua IndexNow) đã tự động.
+Phần còn lại nằm ở **nội dung** — mỗi bài nên đạt:
+
+1. **Một câu hỏi thật của bà con** làm trục bài: tiêu đề chứa cụm từ đó (*"Bón phân cho cà phê mùa mưa"*).
+2. **Trả lời ngay ở sapo và đoạn đầu** (con số, thời điểm, liều lượng cụ thể) — AI và Google trích đoạn này.
+3. **3–6 tiêu đề mục (Heading 2)**, đoạn văn ngắn, có danh sách gạch đầu dòng khi liệt kê.
+4. **2–4 khối Hỏi – đáp** ở cuối bài kiến thức.
+5. **Ảnh thật** của đồng ruộng, kỹ sư, nhà máy Tiến Nông (không dùng ảnh mạng), có mô tả.
+6. **Ô Kỹ sư kiểm duyệt** cho bài kỹ thuật; nêu nguồn số liệu (thử nghiệm, phòng thí nghiệm VILAS 1519…).
+7. **Một đường dẫn tới sản phẩm** phù hợp (bôi chữ → nút liên kết → dán địa chỉ trang sản phẩm) và, nếu có, một bài liên quan.
+
+**Nhịp đăng nên giữ:** mỗi tuần 2–3 bài *Kiến thức nông nghiệp* theo lịch mùa vụ (đăng trước vụ 2–4 tuần: vụ Đông
+Xuân, Hè Thu, mùa khô/mưa cà phê…), 1 bài *Nông dân & Mô hình hiệu quả* (có số liệu năng suất trước/sau), cộng tin
+hoạt động. Mỗi cây trồng chính (lúa, ngô, mía, cà phê, chè, sắn, rau màu, cây ăn quả) nên dần có đủ bài cho từng
+giai đoạn: bón lót – bón thúc – nuôi quả/hạt – xử lý thiếu dinh dưỡng.
+
+## Đăng web lên tiennong.vn (hosting Mắt Bão)
 
 Website là trang tĩnh: GitHub dựng sẵn các tệp HTML và ảnh rồi tải lên hosting qua FTPS (FTP có mã hoá).
 Không có cơ sở dữ liệu hay trang đăng nhập trên hosting.
 
-- Quy trình **Deploy to tiennong.com (Mắt Bão)** (`.github/workflows/deploy-mat-bao.yml`) chạy sau mỗi
+**Tên miền chính là tiennong.vn** (chốt 7/12/2026): Google hiển thị tiennong.vn; tiennong.com, www.… tự chuyển về
+tiennong.vn (chuyển hướng 301), và **hơn 1.000 địa chỉ bài viết, sản phẩm, trang của web WordPress cũ** chuyển
+thẳng về đúng trang mới — giữ thứ hạng Google mà tiennong.vn đã có.
+
+- Quy trình **Deploy to tiennong.vn (Mắt Bão)** (`.github/workflows/deploy-mat-bao.yml`) chạy sau mỗi
   thay đổi trên nhánh `main`, kể cả mỗi lần lưu trong Pages CMS. Bước dựng hoặc kiểm tra lỗi thì không tải gì lên.
 - Thông tin FTP nằm ở **Settings → Secrets and variables → Actions → Secrets**: `FTP_SERVER`, `FTP_USERNAME`,
   `FTP_PASSWORD`. Dùng một tài khoản FTP riêng chỉ vào được thư mục web; không ghi mật khẩu vào tệp nào.
-- Tuỳ chọn (tab **Variables**): `SITE_URL` (mặc định `https://tiennong.com`), `FTP_DIR` (mặc định `public_html/`),
+- Tuỳ chọn (tab **Variables**): `SITE_URL` (mặc định `https://tiennong.vn`; nếu biến này đang đặt
+  `https://tiennong.com` thì sửa lại hoặc xoá), `FTP_DIR` (mặc định `public_html/`),
   `FTP_SECURITY` (mặc định `strict`: kiểm tra chứng chỉ máy chủ FTP để mật khẩu chỉ đi đến đúng máy chủ.
   Nếu lần chạy báo lỗi chứng chỉ, ưu tiên đổi `FTP_SERVER` sang tên máy chủ Mắt Bão ghi trong chứng chỉ;
   chỉ đặt `loose` khi không còn cách khác).
-- **Trước lần đăng đầu tiên**: sao lưu thư mục `public_html` cũ rồi xoá hết tệp cũ trong đó (đặc biệt
-  `index.php`, WordPress cũ). Website mới không chạy mã PHP nào; `.htaccess` chặn mọi tệp mã máy chủ.
-- Tệp `public/.htaccess` ép https, bỏ `www`, chặn tệp ẩn và tệp mã máy chủ, đặt các lớp bảo vệ trình duyệt
-  (CSP, HSTS, chống nhúng trang) và trang 404.
+- Tệp `public/.htaccess` ép https, chuyển mọi tên miền khác về tên miền chính, chuyển địa chỉ cũ của WordPress
+  (dòng do website tự sinh khi dựng), chặn tệp ẩn và tệp mã máy chủ, đặt các lớp bảo vệ trình duyệt
+  (CSP, HSTS, chống nhúng trang) và trang 404. Thư mục `/.well-known/` luôn mở để hosting tự gia hạn SSL.
+- Ảnh gốc không trang nào dùng (ảnh đã thay, ảnh chỉ hiện qua bản nén) không được tải lên hosting; vẫn nằm trong repo.
 - Bản xem thử trên GitHub Pages chỉ chạy khi repo để public; repo private thì bỏ qua bước đó.
+
+### Chuyển hẳn sang Mắt Bão và tiennong.vn — làm theo đúng thứ tự
+
+1. **Sao lưu web cũ tiennong.vn** trên BKNS (cPanel → Backup → tải bản đầy đủ). Giữ gói BKNS đến hết hạn 10/1/2028
+   để có chỗ quay lại nếu cần; sau đó không gia hạn hosting, chỉ gia hạn tên miền.
+2. Trên Mắt Bão, **thêm tiennong.vn làm tên miền phụ (alias / parked domain) trỏ cùng thư mục** với website,
+   và bật SSL cho **cả hai** tên miền (tiennong.vn, tiennong.com, kèm www).
+3. Kiểm tra `public_html` trên Mắt Bão chỉ còn website mới (xoá `index.php`, WordPress cũ nếu có — đã sao lưu).
+4. **Đổi DNS tiennong.vn** (bản ghi A của `@` và `www`) sang IP hosting Mắt Bão. **Giữ nguyên bản ghi MX và TXT**
+   (SPF, DKIM) — email `@tiennong.vn` đang chạy qua đó.
+5. Khi tiennong.vn đã mở đúng web mới có khoá SSL: **chuyển repo sang private** (Settings → General → Danger Zone →
+   Change visibility). Từ lúc này chỉ còn Mắt Bão đăng web; GitHub Pages tự dừng.
+6. **Đổi DNS tiennong.com** sang IP Mắt Bão (bỏ 4 IP 185.199.108–111.153 của GitHub). Giữ MX/TXT nếu có.
+7. **Google Search Console**: thêm *Domain property* cho tiennong.vn và tiennong.com, gửi sitemap
+   `https://tiennong.vn/sitemap-index.xml`; với tiennong.com dùng *Change of address* → tiennong.vn.
+   **Bing Webmaster Tools**: nhập từ Search Console (Bing cấp kết quả cho ChatGPT search và Copilot).
+8. Mở thử vài địa chỉ cũ (ví dụ một bài trên tiennong.vn đã được Google lưu) để thấy tự chuyển đúng bài mới.
 
 ## Bảo mật — việc định kỳ
 
