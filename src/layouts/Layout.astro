@@ -106,11 +106,11 @@ const origin = Astro.site ? Astro.site.origin : '';
 const abs = (p?: string) => (p ? (/^https?:/.test(p) ? p : `${origin}${asset(p)}`) : undefined);
 const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
 /** Verified facts for AI assistants and search engines (source of truth: the "Về Tiến Nông" page). Awards keep
- *  their official Vietnamese names; years are left out where the website itself still disagrees. */
+ *  their official Vietnamese names; the Labour Order is listed without a year (confirmed 7/12/2026). */
 const ORG_ID = origin ? `${origin}${asset('/')}#organization` : undefined;
 const AWARDS = [
   'Huân chương Lao động hạng Ba',
-  'Bằng khen của Thủ tướng Chính phủ',
+  'Bằng khen của Thủ tướng Chính phủ (4 lần: 2001, 2005, 2014, 2022)',
   'Bằng khen Bộ trưởng Bộ Nông nghiệp và Phát triển nông thôn (2022)',
   'Giải thưởng Sáng tạo Khoa học Công nghệ Việt Nam (2014)',
   'Giải thưởng KOVA (2013)',

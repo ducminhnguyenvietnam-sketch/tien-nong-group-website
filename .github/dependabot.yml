@@ -10,6 +10,13 @@ updates:
     groups:
       astro:
         patterns: ['astro', '@astrojs/*']
+    ignore:
+      # Major versions change how the code is checked or built and need a person to test them first:
+      # TypeScript 7 (new compiler) and Node type definitions newer than the Node 22 the site is built with.
+      - dependency-name: typescript
+        update-types: ['version-update:semver-major']
+      - dependency-name: '@types/node'
+        update-types: ['version-update:semver-major']
   - package-ecosystem: github-actions
     directory: /
     schedule:

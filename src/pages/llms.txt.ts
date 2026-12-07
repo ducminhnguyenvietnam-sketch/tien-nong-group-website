@@ -36,7 +36,7 @@ export const GET: APIRoute = ({ site: origin }) => {
 
 ## Ghi nhận
 
-- Nhà nước: Huân chương Lao động hạng Ba (Chủ tịch nước trao tặng); Bằng khen của Thủ tướng Chính phủ; Bằng khen Bộ trưởng Bộ Nông nghiệp và Phát triển nông thôn (2022)
+- Nhà nước: Huân chương Lao động hạng Ba (Chủ tịch nước trao tặng); 4 lần Bằng khen của Thủ tướng Chính phủ (2001, 2005, 2014, 2022); Bằng khen Bộ trưởng Bộ Nông nghiệp và Phát triển nông thôn (2022)
 - Khoa học & công nghệ: Giải thưởng Sáng tạo Khoa học Công nghệ Việt Nam (2014); Giải thưởng KOVA (2013); Nhà Khoa học của Nhà nông (2018); Doanh nghiệp KH&CN tiêu biểu (2025)
 - Chất lượng & thương hiệu: Giải thưởng Sao Đỏ (2001); Giải thưởng Chất lượng Việt Nam (2002); 6 lần Sao Vàng Đất Việt (2003, 2005, 2007, 2009, 2013, 2024); Sản phẩm Nông nghiệp tiêu biểu (2016); Nhãn hiệu Cạnh tranh Việt Nam (2018); Thương hiệu Vàng Nông nghiệp Việt Nam 2023 · 2024 · 2025
 - ASEAN & châu Á: Thương hiệu nổi tiếng ASEAN (2011); Nhà Doanh nghiệp xuất sắc châu Á (2015); Top 10 Thương hiệu mạnh ASEAN (2024)
