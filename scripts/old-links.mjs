@@ -22,6 +22,35 @@ async function walk(dir) {
   return out;
 }
 
+/**
+ * Real (server) permanent redirects for Apache / LiteSpeed hosting (Mắt Bão, BKNS…), written into the built
+ * .htaccess at the "@@GENERATED_REDIRECTS@@" line:
+ *   1. every old address of the WordPress site goes straight to its new page on the main domain, in one hop;
+ *   2. any other domain pointed at this hosting (tiennong.com, www.…) goes to the same page on the main domain.
+ * The main domain is the host of SITE_URL (https://tiennong.vn). The static redirect pages above stay as a
+ * fallback for hosts that ignore .htaccess (GitHub Pages).
+ * @param {string} out @param {[string, string][]} moves @param {string} site @param {{ info: (s: string) => void }} logger
+ */
+async function writeServerRules(out, moves, site, logger) {
+  const file = path.join(out, '.htaccess');
+  let ht;
+  try { ht = await fs.readFile(file, 'utf8'); } catch { return; }
+  const MARK = /^[ \t]*# @@GENERATED_REDIRECTS@@[^\n]*$/m;
+  if (!MARK.test(ht)) return;
+  let host = '';
+  try { host = site ? new URL(site).host : ''; } catch { /* no site */ }
+  const lines = [];
+  if (host && !/github\.io$/i.test(host)) {
+    const rx = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/ /g, '\\ ');
+    lines.push('  # Generated at build (scripts/old-links.mjs): addresses of the old site and other domains.');
+    for (const [rel, to] of moves) lines.push(`  RewriteRule ^${rx(rel)}/?$ ${/^https?:/.test(to) ? to : `https://${host}${encodeURI(to)}`} [R=301,L,NE]`);
+    lines.push(`  RewriteCond %{HTTP_HOST} !^${rx(host)}$ [NC]`);
+    lines.push(`  RewriteRule ^ https://${host}%{REQUEST_URI} [R=301,L,NE]`);
+    logger.info(`.htaccess: ${moves.length} địa chỉ cũ chuyển thẳng về https://${host}`);
+  }
+  await fs.writeFile(file, ht.replace(MARK, lines.join('\n')));
+}
+
 export default function oldLinks({ base = '/' } = {}) {
   const prefix = base.replace(/\/$/, '');
   let site = '';
@@ -41,6 +70,8 @@ export default function oldLinks({ base = '/' } = {}) {
         }
         try { for (const [from, to] of Object.entries(JSON.parse(await fs.readFile('src/content/redirects.json', 'utf8')))) pairs.push([from, to]); } catch { /* no extra redirects */ }
         let made = 0;
+        /** Old address → new address, for the server rules below (only addresses that are not a page now). */
+        const moves = [];
         for (const [from, to] of pairs) {
           const rel = decodeURI(from).replace(/^\/+|\/+$/g, '');
           if (!rel || rel.includes('..')) continue;
@@ -48,9 +79,11 @@ export default function oldLinks({ base = '/' } = {}) {
           try { await fs.access(target); continue; } catch { /* free */ }
           await fs.mkdir(path.dirname(target), { recursive: true });
           await fs.writeFile(target, page(/^https?:/.test(to) ? to : site + prefix + to));
+          moves.push([rel, /^https?:/.test(to) ? to : prefix + to]);
           made++;
         }
         logger.info(`${made} trang chuyển hướng từ địa chỉ cũ`);
+        await writeServerRules(out, moves, site, logger);
       },
     },
   };

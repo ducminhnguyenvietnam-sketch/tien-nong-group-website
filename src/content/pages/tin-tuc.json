@@ -32,7 +32,13 @@
     "tags_label": "Chủ đề:",
     "related_title": "Bài viết liên quan",
     "related_all": "Tất cả tin tức →",
-    "categories_title": "Danh mục"
+    "categories_title": "Danh mục",
+    "reviewer_label": "Kiểm duyệt chuyên môn:",
+    "cta_title": "Cần kỹ sư tư vấn cho vườn, ruộng của bạn?",
+    "cta_text": "Kỹ sư Tiến Nông tư vấn miễn phí cách bón phân theo cây trồng, đất và mùa vụ. Hoặc chọn tỉnh của bạn để gặp Giám đốc kinh doanh khu vực và đại lý gần nhất.",
+    "cta_zalo": "Chat Zalo với kỹ sư",
+    "cta_call": "Gọi kỹ sư tư vấn",
+    "cta_dealer": "Tìm đại lý theo tỉnh"
   },
   "all_categories": "Tất cả",
   "hero": {

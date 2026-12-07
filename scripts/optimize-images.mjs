@@ -10,7 +10,8 @@ import crypto from 'node:crypto';
 import sharp from 'sharp';
 
 const ROOT = process.cwd();
-const SOURCES = ['public/uploads', 'public/images'];
+// public/uploads/tin-tuc: photos uploaded while writing an article in Pages CMS (.pages.yml → news → path).
+const SOURCES = ['public/uploads', 'public/uploads/tin-tuc', 'public/images'];
 const OUT_DIR = path.join(ROOT, 'public', '_img');
 const MANIFEST = path.join(ROOT, 'src', 'generated', 'images.json');
 const WIDTHS = [480, 960, 1600];

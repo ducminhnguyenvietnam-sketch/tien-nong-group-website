@@ -11,6 +11,7 @@ import { asset, url } from '../lib/routes';
 import { listUrl } from '../lib/news';
 import { findProduct, getProducts, productUrl } from '../lib/products';
 import { localeOf } from '../lib/i18n';
+import { faqPage } from '../lib/seo';
 /** Language of this page (vi / en / zh): content is read in that language. */
 const L = localeOf(Astro.url);
 
@@ -29,7 +30,8 @@ const defaultIssue = c.finder_issues.length - 1;
 /** Soil-care process photos: the slideshow list, or the single older photo while the list is empty. */
 const soilSlides = (c.s04_suc_khoe_dat.slides ?? []).some((s) => s?.src) ? c.s04_suc_khoe_dat.slides : [c.s04_suc_khoe_dat.img_soil_1];
 ---
-<Layout align={c.can_le} title={c.seo.title || undefined} description={c.seo.description || undefined} active="Giải pháp">
+<Layout align={c.can_le} title={c.seo.title || undefined} description={c.seo.description || undefined} active="Giải pháp"
+  schema={faqPage(c.problems.map((p: { title: string; cause: string; fix: string }) => ({ q: p.title, a: [p.cause, p.fix].filter(isFilled).join(' ') })))}>
 <section style="position:relative;min-height:min(70vh,600px);background:var(--green-900);display:flex">
 <div style="position:absolute;inset:0"><ImageSlot style="position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;display:block" id="sol-hero" shape="rect" placeholder="Cận cảnh bông lúa chín trên cánh đồng" image={c.s01_hero.img_sol_hero_1} cms="src/content/pages/giai-phap.json#s01_hero.img_sol_hero_1" /></div>
 <div class="gp-hero__scrim" style="position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(2,53,26,.8) 0%,rgba(2,53,26,.45) 50%,rgba(2,53,26,0) 80%)"></div>

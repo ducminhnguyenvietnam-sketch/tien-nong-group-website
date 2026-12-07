@@ -13,7 +13,14 @@ npm run check          # type check
 npm run check:content  # lists "[…]" placeholders, missing photos, undated articles (STRICT=1 to fail)
 ```
 
-Pushing to `main` deploys the site to GitHub Pages (`.github/workflows/deploy.yml`).
+Pushing to `main` deploys the site: to the Mắt Bão hosting over FTPS (`.github/workflows/deploy-mat-bao.yml`, the live
+site once the repository is private) and, while the repository is public, to GitHub Pages (`.github/workflows/deploy.yml`).
+The main domain is **https://tiennong.vn** (`SITE_URL`); the built `.htaccess` sends tiennong.com and every address of
+the old WordPress site there with 301s (`scripts/old-links.mjs`). After each deploy `scripts/indexnow.mjs` tells
+Bing / ChatGPT search which pages changed. Unused original uploads are left out of the build (`scripts/prune-uploads.mjs`).
+
+Article editing blocks (the "/" menu in Pages CMS: photos side by side, captions, notes, Q&A, YouTube) are defined in
+`.pages.yml → news → body → snippets` and turned into HTML by `scripts/article-html.mjs`.
 
 ## Structure
 

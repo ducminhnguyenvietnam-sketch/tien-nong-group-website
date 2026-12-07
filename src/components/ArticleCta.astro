@@ -1,0 +1,52 @@
+---
+/**
+ * Contact box at the end of every article: turns a reader into a customer while the topic is fresh.
+ *   1. Chat on Zalo with a Tiến Nông engineer (the company Zalo OA in Thông tin chung → Mạng xã hội → Zalo OA);
+ *      while no Zalo OA is set, the button calls the switchboard instead.
+ *   2. Find the area sales director and the nearest dealer by province (Trở thành đối tác → Liên hệ khu vực).
+ * Texts are edited in the CMS: Các trang → Tin tức → Chữ cố định trên trang bài viết → Khung liên hệ cuối bài.
+ * Clicks are counted in Google Tag Manager (click_zalo / click_call / click_find_dealer, scripts/track.ts).
+ */
+import { isFilled } from '../lib/content';
+import { url } from '../lib/routes';
+
+interface Props {
+  title: string;
+  text?: string;
+  zaloLabel: string;
+  zalo?: string;
+  callLabel: string;
+  phone?: string;
+  dealerLabel: string;
+}
+const { title, text, zaloLabel, zalo, callLabel, phone, dealerLabel } = Astro.props;
+const zaloHref = isFilled(zalo) && /^https?:\/\//.test(zalo!.trim()) ? zalo!.trim() : '';
+const tel = (phone || '').replace(/[^\d+]/g, '');
+---
+<aside class="art-cta" id="lien-he-cuoi-bai" aria-label={title}>
+  <div class="art-cta__copy">
+    <p class="art-cta__title">{title}</p>
+    {isFilled(text) && <p class="art-cta__text">{text}</p>}
+  </div>
+  <div class="art-cta__actions">
+    {zaloHref
+      ? <a class="art-cta__btn art-cta__btn--solid" href={zaloHref} target="_blank" rel="noopener">{zaloLabel}</a>
+      : tel && <a class="art-cta__btn art-cta__btn--solid" href={`tel:${tel}`}>{callLabel}</a>}
+    <a class="art-cta__btn" href={url('tro-thanh-doi-tac', 'lien-he-khu-vuc')} data-event="click_find_dealer">{dealerLabel}</a>
+  </div>
+</aside>
+
+<style>
+  .art-cta { display: flex; flex-direction: column; gap: 16px; margin-top: 8px; padding: 22px 24px; border-radius: var(--radius-lg, 16px);
+    background: var(--green-50, #eef8f1); border: 1px solid var(--green-200, #bfe3cb); border-left: 5px solid var(--brand-bright, #00954f); }
+  .art-cta__copy { display: flex; flex-direction: column; gap: 6px; }
+  .art-cta__title { margin: 0; font: 700 20px/1.35 var(--font-display); color: var(--green-800); text-align: left !important; text-align-last: auto !important; }
+  .art-cta__text { margin: 0; font-size: 16px; line-height: 1.6; color: var(--text-secondary); text-align: left !important; text-align-last: auto !important; }
+  .art-cta__actions { display: flex; flex-wrap: wrap; gap: 10px; }
+  .art-cta__btn { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 20px; border-radius: var(--radius-btn, 999px);
+    border: 1.5px solid var(--brand-bright, #00954f); color: var(--green-700); background: #fff; font-weight: 600; font-size: 15px; text-decoration: none; }
+  .art-cta__btn:hover { background: var(--green-50, #eef8f1); text-decoration: none; }
+  .art-cta__btn--solid { background: var(--brand-bright, #00954f); color: #fff; }
+  .art-cta__btn--solid:hover { background: var(--green-700); color: #fff; }
+  @media (max-width: 599.98px) { .art-cta__btn { flex: 1 1 100%; } }
+</style>

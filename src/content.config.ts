@@ -20,6 +20,8 @@ const news = defineCollection({
     // The CMS saves an empty date as ""; treat that as "no date yet".
     date: z.preprocess((v) => (v === '' ? null : v), z.coerce.date().nullable().optional()),
     author: z.string().default('Phòng Truyền thông'),
+    // Engineer who checked the technical content (shown under the title; a trust signal for Google and AI answers).
+    reviewer: z.string().default(''),
     featured: z.boolean().default(false),
     summary: z.string().default(''),
     cover: image,
