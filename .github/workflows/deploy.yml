@@ -22,6 +22,8 @@ jobs:
   build:
     if: ${{ !github.event.repository.private }}
     runs-on: ubuntu-latest
+    outputs:
+      origin: ${{ steps.pages.outputs.origin }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -67,3 +69,22 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+
+  # While GitHub Pages serves the live site (custom domain set in Settings → Pages), tell Bing / ChatGPT search /
+  # Cốc Cốc which pages changed (scripts/indexnow.mjs; it skips the …github.io preview). Never fails the deploy.
+  indexnow:
+    needs: [build, deploy]
+    if: ${{ vars.NOINDEX != '1' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - run: node scripts/indexnow.mjs
+        env:
+          SITE_URL: ${{ needs.build.outputs.origin }}
+          BEFORE: ${{ github.event.before }}

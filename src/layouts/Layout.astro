@@ -200,6 +200,7 @@ const website = isHome ? [{ '@context': 'https://schema.org', '@type': 'WebSite'
 <link rel="icon" type="image/svg+xml" href={asset("favicon.svg")} />
 <link rel="apple-touch-icon" href={asset("apple-touch-icon.png")} />
 <link rel="manifest" href={asset("site.webmanifest")} />
+{L === 'vi' && <link rel="alternate" type="application/rss+xml" title="Tin tức Tiến Nông Group" href={asset('/tin-tuc/rss.xml')} />}
 <script is:inline>
   // "js" lets CSS hide elements that are about to animate in; without JS nothing is hidden.
   document.documentElement.classList.add('js');

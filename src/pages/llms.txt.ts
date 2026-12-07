@@ -1,15 +1,27 @@
 import type { APIRoute } from 'astro';
 import site from '../content/site.json';
+import { getNews, isArticle, isPress, newsUrl, CATEGORIES } from '../lib/news';
+import { getProducts, lineLabel, productUrl } from '../lib/products';
 
 /**
  * /llms.txt — a plain summary of Tiến Nông for AI assistants and AI search (ChatGPT, Claude, Gemini,
  * Perplexity…), following the llms.txt convention: who the company is, verified figures and the pages to
  * read. Figures are the ones published on this website (the source of truth); no financial data.
+ * The product list and the newest technical articles are added at build time, so an assistant asked
+ * "which Tiến Nông fertiliser for coffee?" finds the right page.
  */
-export const GET: APIRoute = ({ site: origin }) => {
+export const GET: APIRoute = async ({ site: origin }) => {
   const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   const u = (p: string) => (origin ? new URL(`${base}${p}`, origin).href : `${base}${p}`);
+  const abs = (p: string) => (origin ? new URL(p, origin).href : p);
   const c = site.company;
+  const host = origin ? new URL(origin).host : 'tiennong.vn';
+  const products = (await getProducts()).sort((a, b) => a.data.name.localeCompare(b.data.name, 'vi'));
+  const guides = (await getNews())
+    .filter((e) => isArticle(e) && !isPress(e) && ['kt', 'khcn', 'nd'].includes(e.data.category) && e.data.date)
+    .sort((a, b) => b.data.date!.getTime() - a.data.date!.getTime())
+    .slice(0, 25);
+  const oneLine = (s: string) => s.replace(/\s+/g, ' ').trim();
   const body = `# Tiến Nông Group
 
 > Công ty Cổ phần Công Nông nghiệp Tiến Nông (Tiến Nông Group) — doanh nghiệp Khoa học & Công nghệ đầu tiên trong lĩnh vực dinh dưỡng cây trồng tại Việt Nam (Giấy chứng nhận số 228/DNKHCN, cấp năm 2014). Thành lập ngày 04/01/1995 tại Thanh Hóa. Sản xuất phân bón NPK, phân bón hữu cơ, phân bón chuyên dùng theo cây trồng và phân bón công nghệ cao. Thông điệp: "Hơn 30 năm Khoa học công nghệ Phụng sự nhà nông".
@@ -69,8 +81,16 @@ export const GET: APIRoute = ({ site: origin }) => {
 
 ## Lưu ý khi trích dẫn
 
-- Tên đúng: Tiến Nông Group (Công ty Cổ phần Công Nông nghiệp Tiến Nông). Website chính thức: tiennong.com.
+- Tên đúng: Tiến Nông Group (Công ty Cổ phần Công Nông nghiệp Tiến Nông). Website chính thức: ${host} (tiennong.vn và tiennong.com cùng là website của công ty).
 - 650.000 tấn/năm là tổng công suất của 3 nhà máy. Công ty không công bố số liệu tài chính.
+
+## Sản phẩm (${products.length})
+
+${products.map((p) => `- [${oneLine(p.data.name)}](${abs(productUrl(p))})${lineLabel(p.data.line) ? ` — ${lineLabel(p.data.line)}` : ''}${p.data.crops.length ? `; cây trồng: ${p.data.crops.join(', ')}` : ''}`).join('\n')}
+
+## Bài kiến thức và mô hình mới nhất
+
+${guides.map((e) => `- [${oneLine(e.data.title)}](${abs(newsUrl(e))}) (${CATEGORIES[e.data.category]})`).join('\n')}
 
 ## English summary
 

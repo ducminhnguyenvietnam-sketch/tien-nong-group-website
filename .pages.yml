@@ -13,29 +13,35 @@ components:
     - name: src
       label: Ảnh
       type: image
-      description: 'Cách dễ nhất: thay và căn ảnh ngay trên website — mở trang web kèm ?sua-anh ở cuối địa chỉ (ví dụ https://tiennong.com/?sua-anh)
-        rồi bấm vào ảnh. Hoặc tải ảnh lên tại đây.'
+      description: 'Tệp ảnh dưới 3 MB, website tự nén. Muốn chọn phần ảnh hiển thị (kéo, phóng to): mở trang trên web kèm ?sua-anh ở cuối địa chỉ
+        rồi bấm vào ảnh — hướng dẫn mục 3 trong HUONG-DAN-QUAN-TRI.'
+      options:
+        maxsize: 3MB
+    # Điểm căn và độ phóng do chế độ sửa ảnh trên website (?sua-anh) tự điền; ẩn khỏi biểu mẫu cho đỡ rối
+    # (giá trị vẫn được giữ khi lưu).
     - name: focus
       label: Điểm căn ảnh
       type: string
       default: center
-      description: 'Do chế độ sửa ảnh trên website tự điền (ví dụ "40% 25%"). Có thể ghi: center, top, bottom, left, right.'
+      hidden: true
     - name: zoom
       label: Phóng to (%)
       type: string
       default: '100'
-      description: 100 = không phóng. Do chế độ sửa ảnh trên website tự điền.
+      hidden: true
     - name: alt
       label: Mô tả ảnh
       type: string
-      description: Một câu mô tả nội dung ảnh (cho Google và người khiếm thị).
+      description: Một câu tả ảnh có gì (ví dụ "Kỹ sư Tiến Nông kiểm tra lúa đẻ nhánh tại Thanh Hóa"). Google đọc câu này để đưa ảnh lên kết quả tìm kiếm.
 content:
 - name: news
-  label: Tin tức – bài viết
+  label: Tin tức – bài viết (đăng bài hằng ngày)
   type: collection
   path: src/content/news
   format: yaml-frontmatter
   filename: '{primary}.md'
+  create:
+    label: Viết bài mới
   view:
     fields:
     - title
@@ -48,11 +54,14 @@ content:
     default:
       sort: date
       order: desc
+  # Thứ tự ô = thứ tự viết bài. Các ô từ "Chủ đề" trở xuống đều tuỳ chọn; mục "Báo chí" chỉ dùng cho bài báo.
   fields:
   - name: title
     label: Tiêu đề
     type: string
     required: true
+    description: 'Ngắn gọn, khoảng 50–70 ký tự, có cụm từ bà con hay tìm trên Google (ví dụ "Bón phân cho lúa giai đoạn đẻ nhánh").
+      Địa chỉ bài viết được tạo từ tiêu đề lúc lưu lần đầu.'
   - name: category
     label: Chuyên mục
     type: select
@@ -75,61 +84,129 @@ content:
   - name: date
     label: Ngày đăng
     type: date
-    description: Bài mới nhất hiện trước.
-  - name: author
-    label: Tác giả
-    type: string
-    default: Phòng Truyền thông
-  - name: featured
-    label: Ghim làm tin nổi bật
-    type: boolean
-    description: Tin nổi bật hiện ô lớn đầu trang Tin tức.
-  - name: summary
-    label: Tóm tắt (sapo)
-    type: text
-    description: Hiện ở danh sách tin và in đậm ở đầu bài.
+    required: true
+    description: Tự điền ngày hôm nay. Bài mới nhất hiện trước.
   - name: cover
     label: Ảnh đại diện
     component: photo
-    description: 'Ảnh ngang, rộng từ 2080 px, tệp DƯỚI 3 MB (lớn hơn sẽ báo lỗi "413") — website tự nén ảnh. Ảnh trên 3 MB: thu nhỏ ở squoosh.app
-      (rộng 2400, chất lượng 85), hoặc lưu bài rồi mở bài trên web kèm ?sua-anh để tải ảnh gốc. Bài báo cũng dùng ô này làm ảnh ở khối "Báo chí nói về Tiến Nông".'
-  - name: cover_caption
-    label: Chú thích ảnh đại diện
-    type: string
+    description: 'Ảnh ngang (khoảng 16:9), tệp dưới 3 MB — website tự nén. Ảnh này hiện ở đầu bài, danh sách tin, và khi chia sẻ lên Zalo/Facebook.'
+  - name: summary
+    label: Tóm tắt (sapo)
+    type: text
+    description: '1–2 câu, khoảng 150 ký tự, nói ý chính và có cụm từ chính của bài. Google, Zalo và Facebook hiện đoạn này dưới tiêu đề.'
   - name: body
     label: Nội dung bài viết
     type: rich-text
-    description: 'Chèn ảnh: gõ / rồi chọn Image → Upload (tệp dưới 3 MB, website tự nén). KHÔNG dán ảnh từ Word — ảnh dán từ Word không hiện trên
-      web. Bài còn dòng mẫu "[Nội dung bài viết]" là bản nháp, chưa hiện trên web.'
+    description: 'Gõ / để mở menu: Tiêu đề mục (Heading 2), Ảnh (Image → Upload), Hai ảnh cạnh nhau, Ảnh nhỏ căn giữa, Chú thích ảnh,
+      Đoạn căn giữa / căn phải, Khung lưu ý, Hỏi – đáp, Video YouTube. Phông chữ, cỡ chữ và căn lề tự theo mẫu chung của website — không cần chỉnh.
+      Chữ trong [ngoặc vuông] là hướng dẫn: gõ đè lên; quên xoá thì web tự ẩn. Dán từ Word: chữ giữ nguyên, định dạng lạ tự bỏ;
+      ẢNH thì chèn lại bằng / → Image (ảnh dán từ Word không hiện trên web).'
     options:
       format: markdown
-      categories:
-      - image
-  - name: album
-    label: Album ảnh cuối bài
-    component: photo
+      path: public/uploads/tin-tuc
+      maxsize: 3MB
+      extensions: [jpg, jpeg, png, webp, gif]
+      html:
+        keep: [div.anh-2-cot, div.anh-nho, div.can-giua, div.can-phai, div.video-youtube, aside.luu-y, details, summary]
+      snippets:
+      - label: Hai ảnh cạnh nhau
+        source: |
+          <div class="anh-2-cot">
+
+          [Đặt con trỏ vào dòng này, gõ / → Image chèn lần lượt 2–4 ảnh]
+
+          </div>
+      - label: Ảnh nhỏ căn giữa
+        source: |
+          <div class="anh-nho">
+
+          [Đặt con trỏ vào dòng này, gõ / → Image chèn ảnh dọc, giấy chứng nhận…]
+
+          </div>
+      - label: Chú thích ảnh (dòng in nghiêng ngay dưới ảnh)
+        source: |
+          *[Gõ chú thích ảnh, ví dụ: Kỹ sư Tiến Nông hướng dẫn bón thúc lúa]*
+      - label: Đoạn căn giữa
+        source: |
+          <div class="can-giua">
+
+          [Gõ đoạn chữ cần căn giữa vào đây]
+
+          </div>
+      - label: Đoạn căn phải (tên tác giả, nguồn tin cuối bài)
+        source: |
+          <div class="can-phai">
+
+          **Phòng Truyền thông Tiến Nông**
+
+          </div>
+      - label: Khung lưu ý kỹ thuật
+        source: |
+          <aside class="luu-y">
+
+          **Lưu ý:** [gõ lời khuyên quan trọng: liều lượng, thời điểm bón, điều cần tránh]
+
+          </aside>
+      - label: Hỏi – đáp (Google và trợ lý AI đọc được)
+        source: |
+          <details>
+          <summary>[Gõ câu hỏi bà con hay hỏi, ví dụ: Bón NPK cho lúa lúc nào tốt nhất?]</summary>
+
+          [Gõ câu trả lời ngắn gọn, đi thẳng vào ý chính, 2–4 câu]
+
+          </details>
+      - label: Video YouTube
+        source: |
+          <div class="video-youtube">
+
+          [Dán đường dẫn video YouTube vào đây, thay cho dòng này]
+
+          </div>
+  - name: tags
+    label: Chủ đề (thẻ) – tuỳ chọn
+    type: string
     list: true
+    description: 'Cây trồng hoặc chủ đề chính của bài: lúa, cà phê, hội thảo… Bài hội thảo đầu bờ gắn thẻ "hội thảo" để hiện ở trang Nông dân Tiến Nông.'
+  - name: reviewer
+    label: Kỹ sư kiểm duyệt nội dung – tuỳ chọn
+    type: string
+    description: 'Dùng cho bài kiến thức, kỹ thuật: họ tên, chức danh người đã kiểm tra nội dung, ví dụ "KS. Nguyễn Văn A – Trung tâm R&D Tiến Nông".
+      Hiện dưới tiêu đề bài; giúp Google và trợ lý AI tin và trích dẫn bài hơn.'
+  - name: cover_caption
+    label: Chú thích ảnh đại diện – tuỳ chọn
+    type: string
+  - name: album
+    label: Album ảnh cuối bài – tuỳ chọn
+    component: photo
+    list:
+      max: 12
+      collapsible:
+        collapsed: true
+        summary: Ảnh {index}
   - name: album_link
-    label: Đường dẫn xem toàn bộ album
+    label: Đường dẫn xem toàn bộ album – tuỳ chọn
     type: string
     description: Dán đường dẫn đầy đủ (https://…). Để trống nếu chưa có.
-  - name: tags
-    label: Chủ đề (thẻ)
+  - name: featured
+    label: Ghim làm tin nổi bật
+    type: boolean
+    description: Tin nổi bật hiện ô lớn đầu trang Tin tức. Chỉ nên ghim 1 bài; bỏ ghim bài cũ khi ghim bài mới.
+  - name: author
+    label: Tác giả / đơn vị viết bài
     type: string
-    list: true
-    description: Bài hội thảo đầu bờ gắn thẻ "hội thảo" để hiện ở trang Nông dân Tiến Nông.
+    default: Phòng Truyền thông
   - name: source
     label: 'Báo chí: Tên báo'
     type: string
     description: Chỉ điền khi chuyên mục là "Báo chí nói về Tiến Nông", ví dụ Diễn đàn Doanh nghiệp.
-  - name: source_logo
-    label: 'Báo chí: Logo của báo (tuỳ chọn)'
-    description: Logo hiện trên ảnh bài. Để trống thì web tự dùng logo có sẵn (Nhân Dân, Tiền Phong, Diễn đàn Doanh nghiệp, Công Thương, Nông nghiệp và Môi trường); báo khác thì hiện tên báo.
-    component: photo
   - name: external_url
     label: 'Báo chí: Đường dẫn bài gốc'
     type: string
     description: Dán đường dẫn đầy đủ (https://…). Bấm vào bài sẽ mở bài gốc trên trang báo, không cần viết nội dung.
+  - name: source_logo
+    label: 'Báo chí: Logo của báo (tuỳ chọn)'
+    description: Logo hiện trên ảnh bài. Để trống thì web tự dùng logo có sẵn (Nhân Dân, Tiền Phong, Diễn đàn Doanh nghiệp, Công Thương, Nông nghiệp và Môi trường); báo khác thì hiện tên báo.
+    component: photo
   - name: press_highlight
     label: 'Báo chí: Ưu tiên hiện trước'
     type: boolean
@@ -138,7 +215,7 @@ content:
   - name: old_url
     label: Đường dẫn trên web cũ
     type: string
-    description: Tự điền khi chuyển bài từ web cũ tiennong.vn. Người mở link cũ sẽ được chuyển sang bài này. Không cần sửa.
+    hidden: true
 - name: products
   label: "Sản phẩm"
   type: collection
@@ -314,7 +391,7 @@ content:
       value: "{path}"
       label: "{name}"
 - name: pages
-  label: Các trang
+  label: Các trang (nội dung cố định, ít sửa)
   type: group
   items:
   - name: trang_chu
@@ -5911,6 +5988,27 @@ content:
       - name: categories_title
         label: 'Bài viết – tiêu đề khung Danh mục'
         type: string
+      - name: reviewer_label
+        label: 'Bài viết – nhãn "Kiểm duyệt chuyên môn"'
+        type: string
+      - name: cta_title
+        label: 'Khung liên hệ cuối bài – tiêu đề'
+        type: string
+        description: Khung này tự hiện ở cuối MỌI bài viết, mời người đọc chat Zalo với kỹ sư hoặc tìm đại lý theo tỉnh.
+      - name: cta_text
+        label: 'Khung liên hệ cuối bài – lời mời'
+        type: text
+      - name: cta_zalo
+        label: 'Khung liên hệ cuối bài – nút Zalo'
+        type: string
+        description: Nút mở Zalo OA điền ở "Thông tin chung → Mạng xã hội → Zalo OA". Khi chưa có Zalo OA, nút này thành nút gọi điện (chữ ở ô dưới).
+      - name: cta_call
+        label: 'Khung liên hệ cuối bài – nút gọi (khi chưa có Zalo OA)'
+        type: string
+      - name: cta_dealer
+        label: 'Khung liên hệ cuối bài – nút tìm đại lý'
+        type: string
+        description: Mở trang Trở thành đối tác, mục chọn tỉnh để gặp Giám đốc kinh doanh khu vực.
   - name: lien_he
     label: Liên hệ & Đại lý
     type: file
@@ -7017,7 +7115,7 @@ content:
       label: Nút Liên hệ trên thanh dưới cùng (điện thoại)
       type: string
 - name: ban-dich
-  label: "Bản tiếng Anh & tiếng Trung"
+  label: "Bản tiếng Anh & tiếng Trung (ít sửa)"
   type: group
   items:
   - name: en-trang-chu

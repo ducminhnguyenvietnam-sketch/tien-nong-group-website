@@ -1,4 +1,5 @@
-# tiennong.com on Mắt Bão hosting (Apache / LiteSpeed). Copied to the web folder with every deploy.
+# Website on Mắt Bão hosting (Apache / LiteSpeed). Copied to the web folder with every deploy.
+# Main domain: the host of SITE_URL (https://tiennong.vn); tiennong.com and www.… are sent there.
 # (GitHub Pages ignores this file.)
 
 Options -Indexes
@@ -8,6 +9,9 @@ AddDefaultCharset utf-8
 
 <IfModule mod_rewrite.c>
   RewriteEngine On
+  # The hosting's SSL renewal (AutoSSL / Let's Encrypt) and security.txt live under /.well-known/: never redirected or blocked.
+  RewriteRule ^\.well-known/ - [L]
+  # @@GENERATED_REDIRECTS@@ (replaced at build: old tiennong.vn addresses and other domains → the main domain)
   # Always https, always without "www".
   RewriteCond %{HTTPS} !=on [OR]
   RewriteCond %{HTTP_HOST} ^www\. [NC]

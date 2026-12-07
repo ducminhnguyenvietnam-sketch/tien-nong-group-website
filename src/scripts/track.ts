@@ -8,6 +8,7 @@
  *   click_messenger a Messenger link
  *   click_email     a mailto: link
  *   file_download   a PDF (catalogue, company profile, TCCS)
+ *   click_find_dealer  "Tìm đại lý theo tỉnh" at the end of an article (any link with data-event="…" sends that event)
  *
  * No name, phone number or email is ever sent: only the form, its topic and the province, which marketing
  * needs to see which region and which need the leads come from.
@@ -30,12 +31,16 @@ if (w.dataLayer) {
     const href = a.getAttribute('href') || '';
     const where = a.closest('[id]')?.id || '';
     const label = (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60);
-    let event = '';
-    if (href.startsWith('tel:')) event = 'click_call';
-    else if (/zalo\.me|zalo\.vn|oa\.zalo/i.test(href)) event = 'click_zalo';
-    else if (/m\.me\/|messenger\.com/i.test(href)) event = 'click_messenger';
-    else if (href.startsWith('mailto:')) event = 'click_email';
-    else if (/\.pdf([?#]|$)/i.test(href)) event = 'file_download';
+    // A link can name its own event (data-event="click_find_dealer"); otherwise the kind of link decides.
+    const kind = () => {
+      if (href.startsWith('tel:')) return 'click_call';
+      if (/zalo\.me|zalo\.vn|oa\.zalo/i.test(href)) return 'click_zalo';
+      if (/m\.me\/|messenger\.com/i.test(href)) return 'click_messenger';
+      if (href.startsWith('mailto:')) return 'click_email';
+      if (/\.pdf([?#]|$)/i.test(href)) return 'file_download';
+      return '';
+    };
+    const event = /^[a-z_]{3,40}$/.test(a.dataset.event || '') ? a.dataset.event! : kind();
     if (event) push({ event, link_url: href.replace(/^tel:|^mailto:/, ''), link_text: label, link_section: where });
   });
 }

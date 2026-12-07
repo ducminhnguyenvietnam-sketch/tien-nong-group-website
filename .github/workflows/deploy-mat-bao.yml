@@ -1,8 +1,9 @@
-name: Deploy to tiennong.com (Mắt Bão)
+name: Deploy to tiennong.vn (Mắt Bão)
 
-# Builds the site for https://tiennong.com and uploads it to the Mắt Bão hosting over FTPS (encrypted FTP).
+# Builds the site for https://tiennong.vn (main domain; tiennong.com is sent there by .htaccess) and uploads it
+# to the Mắt Bão hosting over FTPS (encrypted FTP).
 # Runs after every change on main — including each save in Pages CMS — and can be started by hand
-# (Actions → "Deploy to tiennong.com (Mắt Bão)" → Run workflow).
+# (Actions → "Deploy to tiennong.vn (Mắt Bão)" → Run workflow).
 #
 # Nothing is uploaded unless the build and the content check pass, so a broken change never reaches the
 # live site: it keeps the last good version.
@@ -11,7 +12,7 @@ name: Deploy to tiennong.com (Mắt Bão)
 #   Secrets   FTP_SERVER    FTP host given by Mắt Bão (e.g. ftp.tiennong.com)
 #             FTP_USERNAME  a separate FTP account that can only reach the web folder
 #             FTP_PASSWORD  its password
-#   Variables SITE_URL      https://tiennong.com            (optional, this is the default)
+#   Variables SITE_URL      https://tiennong.vn             (optional, this is the default: the main domain)
 #             FTP_DIR       public_html/                     (optional, the folder the site lives in)
 #             FORM_ENDPOINT                                  (optional, as in deploy.yml)
 #             FTP_SECURITY  strict                           (optional; "loose" only if the certificate check fails)
@@ -48,6 +49,8 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          # Two commits, so the IndexNow step can see which articles this change added or edited.
+          fetch-depth: 2
       - if: env.HAS_FTP == 'true'
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
@@ -66,7 +69,7 @@ jobs:
       - if: env.HAS_FTP == 'true'
         run: npm run build
         env:
-          SITE_URL: ${{ vars.SITE_URL || 'https://tiennong.com' }}
+          SITE_URL: ${{ vars.SITE_URL || 'https://tiennong.vn' }}
           BASE_PATH: /
           PUBLIC_GITHUB_REPO: ${{ github.repository }}
           PUBLIC_FORM_ENDPOINT: ${{ vars.FORM_ENDPOINT }}
@@ -92,3 +95,12 @@ jobs:
           exclude: |
             **/.git*
             **/.git*/**
+      # Once this hosting is the live site (repository private, see deploy.yml), tell Bing / ChatGPT search /
+      # Cốc Cốc which pages changed (scripts/indexnow.mjs). Never fails the deploy.
+      - if: env.HAS_FTP == 'true' && github.event.repository.private
+        continue-on-error: true
+        run: node scripts/indexnow.mjs
+        env:
+          SITE_URL: ${{ vars.SITE_URL || 'https://tiennong.vn' }}
+          BEFORE: ${{ github.event.before }}
+          NOINDEX: ${{ vars.NOINDEX }}
