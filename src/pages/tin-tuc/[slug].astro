@@ -9,7 +9,8 @@ import { asset, url, link } from '../../lib/routes';
 import { CATEGORIES, CATEGORY_SLUGS, formatDate, getNews, isArticle, isPress, listUrl, newsUrl, readingTime, type NewsEntry } from '../../lib/news';
 import { localeOf } from '../../lib/i18n';
 import ArticleCta from '../../components/ArticleCta.astro';
-import { breadcrumb, faqPage, orgRef } from '../../lib/seo';
+import duplicates from '../../content/news-duplicates.json';
+import { breadcrumb, faqPage, orgRef, plainText } from '../../lib/seo';
 import { faqFromMarkdown } from '../../../scripts/article-html.mjs';
 /** Language of this page (vi / en / zh): content is read in that language. */
 const L = localeOf(Astro.url);
@@ -29,7 +30,26 @@ const d = entry.data;
 const t = c.article;
 const cat = CATEGORIES[d.category];
 const others = all.filter((e) => e.id !== entry.id && !isPress(e));
-const related = [...others.filter((e) => e.data.category === d.category), ...others.filter((e) => e.data.category !== d.category)].slice(0, 4);
+// Related articles: the ones whose titles share the most (and the rarest) words with this one — same crop, place or
+// programme — then the same category, then the newest. Also gives older articles links from other pages.
+const titleWords = (e: NewsEntry) => new Set(e.data.title.toLowerCase().split(/[^\p{L}\d]+/u).filter((w) => w.length > 1));
+const cache = globalThis as { __newsWords?: { of: Map<string, Set<string>>; count: Map<string, number> } };
+if (!cache.__newsWords || !cache.__newsWords.of.has(entry.id)) {
+  const of = new Map(all.map((e) => [e.id, titleWords(e)]));
+  const count = new Map<string, number>();
+  for (const s of of.values()) for (const w of s) count.set(w, (count.get(w) ?? 0) + 1);
+  cache.__newsWords = { of, count };
+}
+const { of: wordsOf, count: wordCount } = cache.__newsWords;
+const mine = wordsOf.get(entry.id)!;
+const closeness = (e: NewsEntry) => {
+  let n = e.data.category === d.category ? 2 : 0;
+  for (const w of wordsOf.get(e.id) ?? []) if (mine.has(w)) n += Math.log(all.length / (wordCount.get(w) ?? 1));
+  return n;
+};
+const repeats = duplicates as Record<string, string>;
+const related = others.filter((e) => !(e.id in repeats) && e.id !== repeats[entry.id])
+  .map((e) => ({ e, n: closeness(e) })).sort((a, b) => b.n - a.n).slice(0, 4).map(({ e }) => e);
 const pageUrl = new URL(newsUrl(entry), Astro.site ?? 'https://example.com').href;
 // Many articles imported from the old site have a summary that is just the opening of the text (WordPress
 // made it automatically), so it is shown above the article only when it says something the text does not.
@@ -44,6 +64,10 @@ const coverSrc = isFilled(d.cover?.src) ? d.cover.src : undefined;
 const org = orgRef(Astro.site);
 const words = (entry.body ?? '').replace(/<[^>]+>|!\[[^\]]*\]\([^)]*\)/g, ' ').split(/\s+/).filter(Boolean).length;
 const reviewer = isFilled(d.reviewer) ? d.reviewer.trim() : '';
+/** Google description: the summary; articles imported without one (or with a stub) use the opening of their text. */
+const opening = plainText((entry.body ?? '').slice(0, 1500).replace(/^#+ .*$/gm, ' '));
+const description = isFilled(d.summary) && d.summary.trim().length >= 60 ? d.summary : opening.length >= 60 ? opening : `${d.title} – ${isFilled(d.summary) ? d.summary.trim() : `${cat}, Tiến Nông Group.`}`;
+const canonicalPath = repeats[entry.id] ? `${url('tin-tuc')}${repeats[entry.id]}/` : undefined;
 const faqs = faqFromMarkdown(entry.body ?? '');
 const schema = Astro.site ? [{ '@context': 'https://schema.org', '@type': 'NewsArticle', headline: d.title.slice(0, 110),
   description: isFilled(d.summary) ? d.summary : undefined, url: pageUrl, mainEntityOfPage: pageUrl, inLanguage: 'vi',
@@ -60,7 +84,7 @@ const schema = Astro.site ? [{ '@context': 'https://schema.org', '@type': 'NewsA
   ...faqPage(faqs),
 ] : [];
 ---
-<Layout title={d.title} description={isFilled(d.summary) ? d.summary : undefined} image={coverSrc} type="article" schema={schema} active="Tin tức" background="var(--surface-card)">
+<Layout title={d.title} description={description} canonicalPath={canonicalPath} image={coverSrc} type="article" schema={schema} active="Tin tức" background="var(--surface-card)">
 
 <div class="art">
 <aside class="art__share" aria-label="Chia sẻ">

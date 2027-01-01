@@ -37,3 +37,28 @@ export function faqPage(items: { q: string; a: string }[]) {
     mainEntity: qa.map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
   }];
 }
+
+/** Longest title Google usually shows in full. */
+const TITLE_MAX = 65;
+/**
+ * <title> text with the brand at the end, as long as it fits: " · Tiến Nông Group", else " · Tiến Nông", else
+ * (a long headline, or one that already names Tiến Nông) the headline alone, so its own words are not cut off.
+ */
+export function seoTitle(title: string): string {
+  const t = title.replace(/\s+/g, ' ').trim();
+  if (`${t} · Tiến Nông Group`.length <= TITLE_MAX) return `${t} · Tiến Nông Group`;
+  if (!/tiến nông/i.test(t) && `${t} · Tiến Nông`.length <= TITLE_MAX) return `${t} · Tiến Nông`;
+  return t;
+}
+
+/** Meta description: at most ~160 characters, cut at the end of a sentence when there is one, else between words. */
+export function metaDescription(text: string, max = 160): string {
+  const t = text.replace(/\s+/g, ' ').trim();
+  if (t.length <= max + 10) return t;
+  const head = t.slice(0, max + 1);
+  const ends = [...head.matchAll(/[.!?。！？](?=\s|$)/g)].map((m) => m.index! + 1).filter((i) => i >= max * 0.6);
+  if (ends.length) return head.slice(0, ends.at(-1)).trim();
+  const cut = head.slice(0, max - 1);
+  const space = cut.lastIndexOf(' ');
+  return `${(space > max * 0.6 ? cut.slice(0, space) : cut).replace(/[\s,;:–—-]+$/, '')}…`;
+}

@@ -17,9 +17,11 @@ const c = withDefaults(raw, 'src/content/pages/tin-tuc.json', L);
 const pages = Math.max(1, Math.ceil(all.length / PER_PAGE));
 const years = [...new Set(all.map((n) => n.data.date?.getFullYear()).filter((y): y is number => !!y))].sort((a, b) => b - a);
 const heading = cat === 'all' ? (c.s01_tin_noi_bat.t3 || 'Tin tức') : CATEGORIES[cat];
+/** Each list page describes the articles it shows, so no two pages share a description. */
+const description = `${cat === 'all' ? 'Tin tức Tiến Nông' : CATEGORIES[cat]}${page > 1 ? `, trang ${page}/${pages}` : ''}: ${all.slice((page - 1) * PER_PAGE, (page - 1) * PER_PAGE + 3).map((n) => n.data.title.trim().replace(/[.…]+$/, '')).join('; ')}.`;
 const title = `${heading}${page > 1 ? ` – Trang ${page}` : ''}`;
 ---
-<Layout title={title} description={cat === 'all' ? undefined : `${CATEGORIES[cat]}: tin tức và bài viết của Tiến Nông.`} active="Tin tức">
+<Layout title={title} description={description} active="Tin tức">
 <PageHero id="news-hero" image={c.hero.background} cms="src/content/pages/tin-tuc.json#hero.background" placeholder="Ảnh đầu trang Tin tức"
   crumbs={[{ label: 'Trang chủ', href: url('trang-chu') }, { label: 'Tin tức', href: url('tin-tuc') }, ...(cat !== 'all' ? [{ label: CATEGORIES[cat] }] : []), ...(page > 1 ? [{ label: `Trang ${page}` }] : [])]}
   eyebrow={cat === 'all' ? c.hero.eyebrow : 'CHUYÊN MỤC'} title={heading} />

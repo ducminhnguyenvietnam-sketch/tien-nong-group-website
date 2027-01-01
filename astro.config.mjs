@@ -44,6 +44,10 @@ function rehypeArticlePhotos() {
         node.properties.sizes = '(max-width: 767px) 92vw, 780px';
         node.properties.width = best.w;
         node.properties.height = Math.round((m.h / m.w) * best.w);
+      } else if (m?.w && m?.h) {
+        // Archive photo served as it is: its size lets the browser reserve the space (no jump while reading).
+        node.properties.width ??= m.w;
+        node.properties.height ??= m.h;
       }
     }
     node.children?.forEach(walk);
@@ -121,6 +125,8 @@ function articleDates() {
   try { walk('src/content/news'); } catch { /* no articles */ }
   return dates;
 }
+/** @type {Record<string, string>} */
+const DUPLICATES = JSON.parse(readFileSync('src/content/news-duplicates.json', 'utf8'));
 const DATES = articleDates();
 /** Newest article date: the date of the news list pages and the home page. */
 const NEWEST = [...DATES.values()].sort().pop();
@@ -130,7 +136,8 @@ export default defineConfig({
   // Sitemap only when the public URL is known (CI); internal tools stay out of it.
   integrations: [
     ...(process.env.SITE_URL ? [sitemap({
-      filter: (page) => !/\/(quan-tri|admin)\//.test(page),
+      // Articles imported twice point to the other copy (canonical), so only that one is listed.
+      filter: (page) => !/\/(quan-tri|admin)\//.test(page) && !((page.replace(/\/$/, '').split('/').pop() ?? '') in DUPLICATES),
       serialize(item) {
         const p = new URL(item.url).pathname.replace(base.replace(/\/$/, ''), '') || '/';
         const last = DATES.get(p) || (p === '/' || p.startsWith('/tin-tuc/') ? NEWEST : undefined);

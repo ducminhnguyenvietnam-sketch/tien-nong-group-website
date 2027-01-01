@@ -83,7 +83,15 @@ async function archiveCovers() {
     const set = new Set(names);
     for (const f of names) {
       const thumb = f.replace(/\.webp$/, '-480.webp');
-      if (!f.endsWith('.webp') || f === thumb || !set.has(thumb)) continue;
+      if (!f.endsWith('.webp') || /-480\.webp$/.test(f)) continue;
+      // Photos inside an article have no small copy: only their size is listed, so the page can reserve their space.
+      if (!set.has(thumb)) {
+        try {
+          const { width, height } = await sharp(path.join(root, y, f)).metadata();
+          manifest[`/uploads/tin-cu/${y}/${f}`] = { w: width, h: height, variants: [] };
+        } catch { /* unreadable: served as a plain image */ }
+        continue;
+      }
       try {
         const meta = await sharp(path.join(root, y, f)).metadata();
         const key = `/uploads/tin-cu/${y}/${f}`;

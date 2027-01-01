@@ -15,6 +15,7 @@ import SiteFooter from '../components/SiteFooter.astro';
 import siteRaw from '../content/site.json';
 import homeRaw from '../content/pages/trang-chu.json';
 import { asset } from "../lib/routes";
+import { metaDescription, seoTitle } from '../lib/seo';
 import { LOCALE_META, alternates, localeOf, tr } from '../lib/i18n';
 
 interface Props {
@@ -30,6 +31,8 @@ interface Props {
   image?: string;
   /** Open Graph type: "website" (default) or "article". */
   type?: 'website' | 'article';
+  /** Path of the page this one repeats (an article imported twice): search engines are sent to that page instead. */
+  canonicalPath?: string;
   /** Extra JSON-LD objects for this page (an article, a product…). */
   schema?: Record<string, unknown>[];
   /** Text alignment chosen in the CMS ("Căn lề chữ"): one setting for the whole page and/or per section (by its id). */
@@ -71,10 +74,10 @@ const L = localeOf(Astro.url);
 const meta = LOCALE_META[L];
 /** hreflang links: the same page in each language (news articles exist only in Vietnamese). */
 const alts = alternates(Astro.url).filter((a) => a.exists);
-const desc = (description || tr(DEFAULT_DESCRIPTION, L)).replace(/\s+/g, ' ').trim().slice(0, 300);
+const desc = metaDescription(description || tr(DEFAULT_DESCRIPTION, L));
 // Home page: the brand comes first ("Tiến Nông Group · …"); other pages lead with their own subject.
 const isHome = active === 'Trang chủ';
-const fullTitle = title ? (isHome ? `Tiến Nông Group · ${title}` : `${title} · Tiến Nông Group`) : 'Tiến Nông Group';
+const fullTitle = title ? (isHome ? `Tiến Nông Group · ${title}` : seoTitle(title)) : 'Tiến Nông Group';
 /** Analytics / ads, set at build time (repo variables): one Google Tag Manager container carries GA4, Google Ads
  *  conversions, Meta / TikTok pixels… so marketing can add or change them without touching the code.
  *  GSC_VERIFY is the Google Search Console "HTML tag" code (not needed if the domain is verified by DNS). */
@@ -104,7 +107,7 @@ const homeHero = (homeRaw as any).hero_slides?.find((s: any) => s?.image?.src)?.
 const shareImage = Astro.props.image || homeHero;
 const origin = Astro.site ? Astro.site.origin : '';
 const abs = (p?: string) => (p ? (/^https?:/.test(p) ? p : `${origin}${asset(p)}`) : undefined);
-const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
+const canonical = Astro.site ? new URL(Astro.props.canonicalPath || Astro.url.pathname, Astro.site).href : undefined;
 /** Verified facts for AI assistants and search engines (source of truth: the "Về Tiến Nông" page). Awards keep
  *  their official Vietnamese names; the Labour Order is listed without a year (confirmed 7/12/2026). */
 const ORG_ID = origin ? `${origin}${asset('/')}#organization` : undefined;
